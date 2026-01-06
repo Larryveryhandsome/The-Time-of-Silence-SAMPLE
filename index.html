@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留白・光年 | The Time of Silence</title>
+    
+    <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --charcoal: #1A1A1A;
+            --limestone: #F2F0EB;
+            --forest: #2F3E38;
+            --bronze: #C5A086;
+            --transition-smooth: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 300;
+            background-color: var(--limestone);
+            color: var(--charcoal);
+            line-height: 1.9;
+            overflow-x: hidden;
+        }
+        
+        /* ============================================
+           NAVIGATION - Hidden & Minimalist
+        ============================================ */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(242, 240, 235, 0.95);
+            backdrop-filter: blur(10px);
+            transform: translateY(0);
+            transition: var(--transition-smooth);
+        }
+        
+        .nav-container.hidden {
+            transform: translateY(-100%);
+        }
+        
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            color: var(--charcoal);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 48px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            font-size: 14px;
+            letter-spacing: 0.1em;
+            color: var(--charcoal);
+            text-decoration: none;
+            opacity: 0.7;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--bronze);
+            transition: width 0.4s ease;
+        }
+        
+        .nav-links a:hover {
+            opacity: 1;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* ============================================
+           HERO SECTION
+        ============================================ */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--charcoal);
+        }
+        
+        .hero-video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .hero-video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(26, 26, 26, 0.3) 0%,
+                rgba(26, 26, 26, 0.5) 100%
+            );
+        }
+        
+        /* Simulated slow-motion video effect with animated gradient */
+        .hero-video-placeholder {
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 30% 50%, rgba(197, 160, 134, 0.15), transparent 50%),
+                linear-gradient(135deg, #1A1A1A 0%, #2F3E38 100%);
+            animation: gentleLight 20s ease-in-out infinite;
+        }
+        
+        @keyframes gentleLight {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: var(--limestone);
+            max-width: 900px;
+            padding: 0 40px;
+            animation: fadeInUp 2s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-family: 'Noto Serif TC', serif;
+            font-size: clamp(42px, 6vw, 68px);
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            margin-bottom: 32px;
+            line-height: 1.4;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(16px, 2vw, 20px);
+            letter-spacing: 0.15em;
+            opacity: 0.9;
+            margin-bottom: 60px;
+            font-weight: 300;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 18px 56px;
+            border: 1px solid var(--bronze);
+            color: var(--limestone);
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 0.2em;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--bronze);
+            transition: left 0.6s ease;
+            z-index: -1;
+        }
+        
+        .cta-button:hover::before {
+            left: 0;
+        }
+        
+        .cta-button:hover {
+            color: var(--charcoal);
+        }
+        
+        /* ============================================
+           SECTION BASE STYLES
+        ============================================ */
+        section {
+            position: relative;
+            padding: 160px 60px;
+        }
+        
+        .section-dark {
+            background: var(--charcoal);
+            color: var(--limestone);
+        }
+        
+        .section-light {
+            background: var(--limestone);
+            color: var(--charcoal);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h2 {
+            font-family: 'Noto Serif TC', serif;
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            margin-bottom: 48px;
+            line-height: 1.4;
+        }
+        
+        /* ============================================
+           CONCEPT SECTION - Asymmetric Layout
+        ============================================ */
+        .concept-grid {
+            display: grid;
+            grid-template-columns: 55% 45%;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .concept-image {
+            width: 100%;
+            height: 600px;
+            background: linear-gradient(135deg, #3d4d46 0%, #2F3E38 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .concept-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(197, 160, 134, 0.03) 0px,
+                    transparent 2px,
+                    transparent 4px
+                ),
+                radial-gradient(circle at 70% 30%, rgba(242, 240, 235, 0.1), transparent 60%);
+            mix-blend-mode: overlay;
+        }
+        
+        .concept-text {
+            padding: 40px 0;
+        }
+        
+        .concept-text p {
+            margin-bottom: 32px;
+            font-size: 16px;
+            line-height: 2;
+            opacity: 0.95;
+        }
+        
+        /* ============================================
+           DETAILS SECTION - Magazine Grid
+        ============================================ */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 40px;
+            margin-bottom: 100px;
+        }
+        
+        .detail-item {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .detail-item.large {
+            grid-column: span 7;
+            height: 550px;
+        }
+        
+        .detail-item.medium {
+            grid-column: span 5;
+            height: 550px;
+        }
+        
+        .detail-item.small-left {
+            grid-column: span 5;
+            height: 400px;
+        }
+        
+        .detail-item.small-right {
+            grid-column: span 7;
+            height: 400px;
+        }
+        
+        .detail-image {
+            width: 100%;
+            height: 100%;
+            background: var(--forest);
+            position: relative;
+            transition: transform 0.8s ease;
+        }
+        
+        .detail-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(45deg, rgba(197, 160, 134, 0.08), transparent),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 10px,
+                    rgba(26, 26, 26, 0.02) 10px,
+                    rgba(26, 26, 26, 0.02) 11px
+                );
+        }
+        
+        .detail-item:hover .detail-image {
+            transform: scale(1.03);
+        }
+        
+        .detail-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 32px;
+            background: linear-gradient(to top, rgba(26, 26, 26, 0.9), transparent);
+            color: var(--limestone);
+            font-size: 15px;
+            letter-spacing: 0.08em;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        
+        .detail-item:hover .detail-caption {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Specs List */
+        .specs-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px 80px;
+            margin-top: 80px;
+            padding: 60px;
+            border: 1px solid rgba(197, 160, 134, 0.2);
+        }
+        
+        .spec-item {
+            display: flex;
+            align-items: baseline;
+            gap: 24px;
+        }
+        
+        .spec-label {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 14px;
+            letter-spacing: 0.1em;
+            color: var(--bronze);
+            min-width: 100px;
+        }
+        
+        .spec-value {
+            font-size: 15px;
+            line-height: 1.8;
+            flex: 1;
+        }
+        
+        /* ============================================
+           LOCATION SECTION - Full Width Image
+        ============================================ */
+        .location-hero {
+            width: 100%;
+            height: 70vh;
+            background: linear-gradient(to right, #2F3E38 0%, #1A1A1A 100%);
+            position: relative;
+            margin-bottom: 80px;
+        }
+        
+        .location-hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 60% 40%, rgba(197, 160, 134, 0.15), transparent 70%),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 100px,
+                    rgba(242, 240, 235, 0.02) 100px,
+                    rgba(242, 240, 235, 0.02) 101px
+                );
+        }
+        
+        .location-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .location-content p {
+            font-size: 17px;
+            line-height: 2.2;
+            margin-bottom: 28px;
+        }
+        
+        /* ============================================
+           CONTACT SECTION
+        ============================================ */
+        .contact-intro {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 80px;
+        }
+        
+        .contact-intro h2 {
+            margin-bottom: 32px;
+        }
+        
+        .contact-intro p {
+            font-size: 15px;
+            line-height: 2;
+            opacity: 0.85;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 48px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            letter-spacing: 0.15em;
+            margin-bottom: 16px;
+            opacity: 0.8;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 18px 0;
+            border: none;
+            border-bottom: 1px solid rgba(197, 160, 134, 0.3);
+            background: transparent;
+            font-family: 'Noto Sans TC', sans-serif;
+            font-size: 15px;
+            color: var(--limestone);
+            transition: var(--transition-smooth);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-bottom-color: var(--bronze);
+            border-bottom-width: 2px;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+            line-height: 1.8;
+        }
+        
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(242, 240, 235, 0.4);
+        }
+        
+        .submit-button {
+            width: 100%;
+            padding: 22px;
+            background: transparent;
+            border: 1px solid var(--bronze);
+            color: var(--limestone);
+            font-size: 14px;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-family: 'Noto Sans TC', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .submit-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--bronze);
+            transition: left 0.6s ease;
+            z-index: -1;
+        }
+        
+        .submit-button:hover::before {
+            left: 0;
+        }
+        
+        .submit-button:hover {
+            color: var(--charcoal);
+        }
+        
+        /* ============================================
+           FOOTER
+        ============================================ */
+        footer {
+            padding: 80px 60px 40px;
+            background: var(--charcoal);
+            color: var(--limestone);
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 20px;
+            letter-spacing: 0.2em;
+            margin-bottom: 32px;
+        }
+        
+        .footer-info {
+            font-size: 13px;
+            line-height: 2;
+            opacity: 0.7;
+            margin-bottom: 48px;
+        }
+        
+        .footer-divider {
+            width: 60px;
+            height: 1px;
+            background: var(--bronze);
+            margin: 0 auto 32px;
+        }
+        
+        .footer-copyright {
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            opacity: 0.5;
+        }
+        
+        /* ============================================
+           SCROLL ANIMATIONS & PARALLAX
+        ============================================ */
+        .parallax-layer {
+            transition: transform 0.1s linear;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* ============================================
+           RESPONSIVE
+        ============================================ */
+        @media (max-width: 1024px) {
+            section {
+                padding: 120px 40px;
+            }
+            
+            nav {
+                padding: 24px 40px;
+            }
+            
+            .nav-links {
+                gap: 32px;
+            }
+            
+            .concept-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            
+            .concept-image {
+                height: 500px;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            
+            .detail-item.large,
+            .detail-item.medium,
+            .detail-item.small-left,
+            .detail-item.small-right {
+                grid-column: span 1;
+                height: 450px;
+            }
+            
+            .specs-list {
+                grid-template-columns: 1fr;
+                gap: 32px;
+                padding: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            section {
+                padding: 80px 24px;
+            }
+            
+            nav {
+                padding: 20px 24px;
+            }
+            
+            .nav-links {
+                gap: 24px;
+                font-size: 12px;
+            }
+            
+            .hero {
+                height: 90vh;
+            }
+            
+            .hero-content {
+                padding: 0 24px;
+            }
+            
+            .location-hero {
+                height: 50vh;
+            }
+            
+            .detail-caption {
+                padding: 20px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <div class="nav-container" id="mainNav">
+        <nav>
+            <div class="logo">留白・光年</div>
+            <ul class="nav-links">
+                <li><a href="#concept">建築觀點</a></li>
+                <li><a href="#details">空間藝境</a></li>
+                <li><a href="#location">環境選地</a></li>
+                <li><a href="#contact">預約鑑賞</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-video-container">
+            <div class="hero-video-placeholder"></div>
+            <div class="hero-video-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1>靜謐,是最大的奢華。</h1>
+            <p class="hero-subtitle">獻給 懂生活的少數人。</p>
+            <a href="#contact" class="cta-button">預約鑑賞</a>
+        </div>
+    </section>
+
+    <!-- CONCEPT SECTION -->
+    <section id="concept" class="section-light">
+        <div class="container">
+            <div class="concept-grid">
+                <div class="concept-image parallax-layer" data-speed="0.9"></div>
+                <div class="concept-text fade-in">
+                    <h2>不喧嘩的建築哲學</h2>
+                    <p>我們相信,好的建築懂得謙卑。</p>
+                    <p>《留白・光年》退縮六米,將喧囂留給馬路,將寧靜還給生活。</p>
+                    <p>不使用繁複的裝飾線板,僅以花崗岩原本的肌理,回應這座城市的晨昏光景。</p>
+                    <p>在這裡,家不是展示品,而是心靈的容器。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DETAILS SECTION -->
+    <section id="details" class="section-dark">
+        <div class="container">
+            <h2 class="fade-in">空間與細節</h2>
+            
+            <div class="details-grid">
+                <div class="detail-item large fade-in">
+                    <div class="detail-image"></div>
+                    <div class="detail-caption">3.6 米挑高,讓思緒與視線一同延展。</div>
+                </div>
+                <div class="detail-item medium fade-in">
+                    <div class="detail-image"></div>
+                    <div class="detail-caption">德國 LEICHT 廚具中島,凝聚家人的溫度。</div>
+                </div>
+                <div class="detail-item small-left fade-in">
+                    <div class="detail-image"></div>
+                    <div class="detail-caption">降板式浴缸設計,飯店級的私密洗禮。</div>
+                </div>
+                <div class="detail-item small-right fade-in">
+                    <div class="detail-image"></div>
+                    <div class="detail-caption">120x120 礦石磚,義大利工藝的細膩質感。</div>
+                </div>
+            </div>
+            
+            <div class="specs-list fade-in">
+                <div class="spec-item">
+                    <div class="spec-label">結構</div>
+                    <div class="spec-value">SRC 鋼骨鋼筋混凝土</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">窗號</div>
+                    <div class="spec-value">YKK AP 氣密窗 (6+6mm 膠合玻璃)</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">地坪</div>
+                    <div class="spec-value">義大利進口 120x120 礦石磚</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">淨水</div>
+                    <div class="spec-value">全棟 BWT 德國倍世淨水系統</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">廚具</div>
+                    <div class="spec-value">德國 LEICHT 廚具系統</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">家具</div>
+                    <div class="spec-value">義大利 Longhi 家具配置</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATION SECTION -->
+    <section id="location" class="section-light">
+        <div class="container">
+            <div class="location-hero parallax-layer" data-speed="0.95"></div>
+            <div class="location-content fade-in">
+                <h2>繁華轉身,即見森情</h2>
+                <p>選址於老城區的靜巷。</p>
+                <p>步行 5 分鐘,觸及美術館的人文氣息;<br>
+                   開車 10 分鐘,接軌科學園區的快節奏。</p>
+                <p>離塵不離城,這是我們對「效率」與「慢活」的雙重解答。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section-dark">
+        <div class="container">
+            <div class="contact-intro fade-in">
+                <h2>僅邀 28 席,入主寧靜</h2>
+                <p>為了提供最完整的賞屋體驗,本案採全預約制,請留下您的聯繫方式,專屬顧問將於 24 小時內與您聯繫。</p>
+            </div>
+            
+            <form class="contact-form fade-in">
+                <div class="form-group">
+                    <label for="name">姓名</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">聯絡電話</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="time">預約時段</label>
+                    <select id="time" name="time" required>
+                        <option value="">請選擇時段</option>
+                        <option value="morning">上午 10:00 - 12:00</option>
+                        <option value="afternoon">下午 14:00 - 17:00</option>
+                        <option value="evening">傍晚 17:00 - 19:00</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">留言備註</label>
+                    <textarea id="message" name="message" placeholder="若有特別需求或想了解的細節,歡迎留言"></textarea>
+                </div>
+                
+                <button type="submit" class="submit-button">送出預約</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">留白・光年</div>
+            <div class="footer-info">
+                接待中心：宜蘭縣宜蘭市○○路○○號<br>
+                預約專線：03-XXXX-XXXX<br>
+                營業時間：週一至週日 10:00 - 19:00
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-copyright">
+                © 2025 The Time of Silence. Designed by 留白事務所.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // NAVIGATION HIDE ON SCROLL
+        // ============================================
+        let lastScroll = 0;
+        const nav = document.getElementById('mainNav');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll <= 100) {
+                nav.classList.remove('hidden');
+            } else if (currentScroll > lastScroll && currentScroll > 200) {
+                nav.classList.add('hidden');
+            } else if (currentScroll < lastScroll) {
+                nav.classList.remove('hidden');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // ============================================
+        // PARALLAX EFFECT (Low Speed)
+        // ============================================
+        const parallaxElements = document.querySelectorAll('.parallax-layer');
+        
+        window.addEventListener('scroll', () => {
+            parallaxElements.forEach(el => {
+                const speed = el.dataset.speed || 0.5;
+                const rect = el.getBoundingClientRect();
+                const scrolled = window.pageYOffset;
+                const offset = rect.top + scrolled;
+                const diff = scrolled - offset;
+                const yPos = diff * (1 - speed);
+                
+                el.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+
+        // ============================================
+        // FADE IN ON SCROLL
+        // ============================================
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const appearOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -100px 0px"
+        };
+        
+        const appearOnScroll = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+        
+        fadeElements.forEach(element => {
+            appearOnScroll.observe(element);
+        });
+
+        // ============================================
+        // FORM SUBMISSION (Prevent default for demo)
+        // ============================================
+        document.querySelector('.contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('感謝您的預約!專屬顧問將於 24 小時內與您聯繫。');
+        });
+
+        // ============================================
+        // SMOOTH SCROLL FOR NAVIGATION LINKS
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
